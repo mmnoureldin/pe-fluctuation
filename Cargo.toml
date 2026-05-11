@@ -1,0 +1,23 @@
+[package]
+name = "PeFluctuation"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+winapi = { version = "0.3.9", features = ["ntdef", "minwindef", "winnt", "basetsd", "consoleapi", "wincon", "heapapi", "processenv", "winbase", "handleapi", "errhandlingapi", "fileapi", "winuser", "libloaderapi", "memoryapi", "synchapi", "processthreadsapi", "shellapi", "threadpoollegacyapiset", "minwinbase", "excpt"] }
+
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = 'z'
+lto = true
+codegen-units = 1
+panic = 'abort'
+strip = true
+
+
+[features]
+std_debug = []
+#default = ["std_debug"]

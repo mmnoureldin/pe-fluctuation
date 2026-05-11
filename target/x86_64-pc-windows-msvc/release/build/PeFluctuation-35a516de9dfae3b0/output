@@ -1,0 +1,2 @@
+cargo:rustc-link-arg=/ENTRY:mainCRTStartup
+cargo:rustc-link-arg=/SUBSYSTEM:CONSOLE
